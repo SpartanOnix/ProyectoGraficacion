@@ -1,4 +1,5 @@
 #include <trx.h>
+#include <math.h>
 
 vec3* vec3_add(vec3* dest, const vec3* v, const vec3* u) {
     dest->x = v->x + u->x;
@@ -180,12 +181,13 @@ void mat4_translate(mat4* m, vec3* v) {
 }
 
 void mat4_rotate(mat4* m, vec3* v, float angle) {
+    vec3_normalize(v);
     mat4 r;
     float c = cosf(angle);
     float s = sinf(angle);
     float t = 1.0f - c;
 
-    r.m[0][0] = t * v->x * v->x + c;
+    r.m[0][0] = (t * v->x * v->x) + c;
     r.m[0][1] = t * v->x * v->y - s * v->z;
     r.m[0][2] = t * v->x * v->z + s * v->y;
     r.m[0][3] = 0.0f;

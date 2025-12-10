@@ -22,7 +22,7 @@ typedef struct {
 } SGProgram;
 
 void sg_DrawBuffer(void);
-void sg_SetClearColor(int c); 
+void sg_SetClearColor(u32 clear_color, f32 z_clear); 
 void sg_Clear(void);
 void sg_PokePixel(u32 x, u32 y, u32 color);
 void sg_useProgram(SGProgram* program);
